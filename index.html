@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEMARNIAGA — Cari, Temukan, Hubungi Usaha Lokal Semarang</title>
+<meta name="description" content="Temukan usaha lokal, jasa, properti, dan kendaraan di sekitar Semarang. Lihat profil usaha, katalog, dan hubungi penjualnya langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C2447;
+  --navy-2:#0A1E3C;
+  --kuning:#F7B928;
+  --kuning-tua:#E5A50F;
+  --biru:#1877F2;
+  --wa:#25D366;
+  --teks:#0F172A;
+  --redup:#64748B;
+  --garis:#E5EAF1;
+  --latar:#F4F7FB;
+  --putih:#fff;
+  --bayang:0 2px 10px rgba(12,36,71,.07);
+  --bayang-2:0 10px 34px rgba(12,36,71,.12);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--latar);color:var(--teks);
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--biru);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{margin:0;line-height:1.18;letter-spacing:-.02em}
+p{margin:0}
+
+.wadah{max-width:1440px;margin:0 auto;padding:0 26px}
+@media(max-width:640px){.wadah{padding:0 16px}}
+
+/* ================= HEADER ================= */
+.kepala{position:sticky;top:0;z-index:90;background:#fff;border-bottom:1px solid var(--garis)}
+.kepala-isi{display:flex;align-items:center;gap:26px;height:78px}
+.logo{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.logo-tanda{width:44px;height:44px;flex:0 0 44px}
+.logo-teks{font-size:1.62rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.logo-teks i{font-style:normal;color:var(--kuning)}
+.logo small{display:block;font-size:.66rem;font-weight:600;color:var(--redup);letter-spacing:.01em;margin-top:2px}
+
+.menu{display:flex;gap:22px;margin-left:14px;font-weight:600;font-size:.94rem;color:#334155}
+.menu a{padding:6px 0;border-bottom:3px solid transparent}
+.menu a:hover{color:var(--teks)}
+.menu a.aktif{color:var(--kuning-tua);border-bottom-color:var(--kuning)}
+
+.kepala-kanan{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pilih-lokasi{display:flex;align-items:center;gap:8px;border:1px solid var(--garis);border-radius:10px;
+  padding:9px 13px;font-weight:600;font-size:.9rem;background:#fff}
+.pilih-lokasi select{border:0;background:none;font:inherit;font-weight:600;color:var(--teks);cursor:pointer;outline:none}
+.tbl{border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:.92rem;transition:.15s}
+.tbl-garis{border:1px solid var(--garis);background:#fff}
+.tbl-garis:hover{border-color:#c9d3e0}
+.tbl-kuning{background:var(--kuning);color:#1a1405}
+.tbl-kuning:hover{background:var(--kuning-tua)}
+.tbl-navy{background:var(--navy);color:#fff}
+.tbl-navy:hover{background:#14356a}
+.burger{display:none;border:1px solid var(--garis);background:#fff;border-radius:10px;padding:9px 11px}
+
+@media(max-width:1180px){.menu{display:none}}
+@media(max-width:860px){
+  .pilih-lokasi{display:none}
+  .kepala-isi{height:66px;gap:12px}
+  .logo-teks{font-size:1.3rem}.logo-tanda{width:36px;height:36px;flex:0 0 36px}
+  .logo small{display:none}
+  .burger{display:block}
+  .kepala-kanan .tbl-garis{display:none}
+  .kepala-kanan .tbl-kuning{padding:10px 13px;font-size:.84rem;white-space:nowrap}
+}
+
+/* ================= HERO ================= */
+.panggung{position:relative;padding-top:34px}
+.langit{position:absolute;inset:0 0 auto 0;height:520px;overflow:hidden;z-index:0;
+  background:linear-gradient(180deg,#CFE4F7 0%,#E8F1FA 62%,var(--latar) 100%)}
+.langit svg{position:absolute;bottom:0;left:0;width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 97%);
+  mask-image:linear-gradient(180deg,#000 55%,transparent 97%)}
+.langit::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,#F7FAFD 0%,rgba(247,250,253,.94) 34%,rgba(247,250,253,.35) 58%,rgba(247,250,253,0) 76%)}
+@media(max-width:1024px){.langit::after{background:linear-gradient(180deg,rgba(247,250,253,.9),rgba(247,250,253,.55))}}
+
+.kisi-utama{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:26px;align-items:start}
+@media(max-width:1180px){.kisi-utama{grid-template-columns:1fr}}
+
+.judul-hero{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.06}
+.judul-hero i{font-style:normal;color:var(--kuning)}
+.sub-hero{margin-top:18px;font-size:clamp(1rem,1.5vw,1.14rem);color:#334155;max-width:34rem}
+.sub-hero b{color:var(--teks)}
+
+.cari{display:flex;gap:12px;margin-top:30px;max-width:830px}
+.cari-kotak{flex:1;display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--garis);
+  border-radius:12px;padding:0 16px;height:56px;box-shadow:var(--bayang)}
+.cari-kotak input,.cari-kotak select{flex:1;min-width:0;border:0;outline:none;font:inherit;font-size:.98rem;background:none;color:var(--teks)}
+.cari-kotak input::placeholder{color:#94A3B8}
+.cari-lokasi{flex:0 0 268px}
+.tbl-cari{flex:0 0 auto;height:56px;padding:0 28px;border-radius:12px;font-size:1rem}
+@media(max-width:860px){
+  .cari{flex-direction:column;gap:10px}
+  .cari-lokasi{flex:1 1 auto}
+  .tbl-cari{width:100%}
+}
+
+.populer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px;font-size:.88rem}
+.populer .label{font-weight:700;display:flex;align-items:center;gap:6px}
+.populer a{background:#fff;border:1px solid var(--garis);border-radius:99px;padding:6px 14px;font-weight:600;color:#475569}
+.populer a:hover{border-color:var(--navy);color:var(--navy)}
+
+/* ---------- kartu promo seller ---------- */
+.promo{background:var(--navy);border-radius:18px;overflow:hidden;box-shadow:var(--bayang-2);color:#fff}
+.promo-isi{padding:26px 26px 24px}
+.promo h2{font-size:1.42rem;font-weight:800;line-height:1.25}
+.promo h2 i{font-style:normal;color:var(--kuning)}
+.promo ul{list-style:none;margin:20px 0 22px;padding:0;display:grid;gap:13px}
+.promo li{display:flex;gap:11px;align-items:center;font-size:.97rem;font-weight:600}
+.promo li svg{flex:0 0 22px}
+.tbl-promo{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--kuning);color:#1a1405;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:1.02rem}
+.tbl-promo:hover{background:var(--kuning-tua)}
+.promo-foto{height:186px;background:linear-gradient(140deg,#F6D08A,#E0A855 48%,#8C6236);
+  display:flex;align-items:flex-end;justify-content:center;gap:6px;font-size:4.6rem;line-height:1;position:relative}
+.promo-foto::after{content:"Foto pemilik usaha binaan";position:absolute;left:0;right:0;bottom:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));color:rgba(255,255,255,.85);
+  font-size:.68rem;font-weight:600;text-align:center;padding:22px 8px 7px}
+
+/* ---------- statistik ---------- */
+.statistik{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:22px;margin-top:22px;box-shadow:var(--bayang)}
+.statistik h3{font-size:1.14rem;font-weight:800;margin-bottom:16px}
+.statistik h3 b{font-weight:800}
+.statistik h3 span{font-weight:600;color:var(--redup)}
+.kisi-stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#F8FAFD;border:1px solid var(--garis);border-radius:13px;padding:13px 11px;display:flex;gap:9px;align-items:center;min-width:0}
+.stat-ikon{width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.stat>div{min-width:0}
+.stat b{display:block;font-size:1.16rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat span{font-size:.71rem;color:var(--redup);font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+
+/* ================= KATEGORI ================= */
+.kategori{background:#fff;border:1px solid var(--garis);border-radius:16px;margin-top:26px;
+  display:grid;grid-template-columns:repeat(8,1fr);box-shadow:var(--bayang);overflow:hidden}
+.kat{padding:20px 8px;text-align:center;border-right:1px solid var(--garis);transition:.15s;display:block}
+.kat:last-child{border-right:0}
+.kat:hover{background:#F8FAFD;transform:translateY(-2px)}
+.kat-ikon{font-size:1.7rem;line-height:1;margin-bottom:9px;display:block}
+.kat span{font-size:.87rem;font-weight:700}
+@media(max-width:1024px){.kategori{grid-template-columns:repeat(4,1fr)}
+  .kat{border-bottom:1px solid var(--garis)}
+  .kat:nth-child(4n){border-right:0}
+  .kat:nth-child(n+5){border-bottom:0}}
+@media(max-width:520px){.kategori{grid-template-columns:repeat(2,1fr)}
+  .kat{border-right:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+  .kat:nth-child(2n){border-right:0}
+  .kat:nth-child(n+7){border-bottom:0}}
+
+/* ================= DERET USAHA ================= */
+.kepala-bagian{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:34px 0 16px}
+.kepala-bagian h2{font-size:clamp(1.3rem,2.4vw,1.6rem);font-weight:800}
+.kepala-bagian h2 i{font-style:normal;color:var(--biru)}
+.lihat-semua{color:var(--biru);font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+
+.jalur{position:relative}
+.deret{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*14px)/5);gap:14px;
+  overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.deret::-webkit-scrollbar{display:none}
+@media(max-width:1180px){.deret{grid-auto-columns:calc((100% - 3*14px)/4)}}
+@media(max-width:1024px){.deret{grid-auto-columns:calc((100% - 2*14px)/3)}}
+@media(max-width:820px){.deret{grid-auto-columns:calc((100% - 14px)/2)}}
+@media(max-width:560px){.deret{grid-auto-columns:78%}}
+
+.usaha{background:#fff;border:1px solid var(--garis);border-radius:14px;overflow:hidden;scroll-snap-align:start;
+  transition:.18s;display:flex;flex-direction:column}
+.usaha:hover{box-shadow:var(--bayang-2);transform:translateY(-3px)}
+.usaha-foto{height:126px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.lencana{position:absolute;top:9px;left:9px;background:#16A34A;color:#fff;font-size:.68rem;font-weight:700;
+  padding:4px 9px;border-radius:7px;display:flex;align-items:center;gap:4px}
+.suka{position:absolute;top:9px;right:9px;width:28px;height:28px;border-radius:99px;background:rgba(255,255,255,.92);
+  border:0;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.usaha-isi{padding:13px 13px 0;flex:1}
+.usaha-isi h3{font-size:1rem;font-weight:800;margin-bottom:2px}
+.usaha-kat{font-size:.8rem;color:var(--redup);font-weight:600}
+.usaha-lok{font-size:.8rem;color:var(--redup);font-weight:600;display:flex;align-items:center;gap:5px;margin-top:7px}
+.nilai{display:flex;align-items:center;gap:5px;font-size:.83rem;font-weight:700;margin-top:8px}
+.nilai span{color:var(--redup);font-weight:600}
+.harga{color:var(--biru);font-weight:800;font-size:1rem;margin-top:8px}
+.usaha-wa{margin:12px;border-top:1px solid var(--garis);padding-top:11px;display:flex;align-items:center;justify-content:center;
+  gap:7px;color:#0F7A3D;font-weight:700;font-size:.87rem}
+.usaha-wa:hover{color:#0a5c2d}
+
+.panah{position:absolute;top:50%;right:-14px;transform:translateY(-50%);width:44px;height:44px;border-radius:99px;
+  background:#fff;border:1px solid var(--garis);box-shadow:var(--bayang-2);display:flex;align-items:center;justify-content:center;z-index:5}
+.panah:hover{background:#F8FAFD}
+@media(max-width:1180px){.panah{right:4px}}
+
+/* ================= BILAH NILAI ================= */
+.bilah{background:var(--navy);border-radius:16px;margin-top:26px;padding:24px 10px;display:grid;grid-template-columns:repeat(4,1fr)}
+.bilah-item{display:flex;gap:13px;padding:0 20px;border-right:1px solid rgba(255,255,255,.13);color:#fff}
+.bilah-item:last-child{border-right:0}
+.bilah-item b{display:block;font-size:1.02rem;font-weight:800;margin-bottom:3px}
+.bilah-item p{font-size:.84rem;color:rgba(255,255,255,.72);line-height:1.5}
+.bilah-ikon{flex:0 0 26px;color:var(--kuning)}
+@media(max-width:940px){.bilah{grid-template-columns:1fr 1fr;gap:22px 0}
+  .bilah-item:nth-child(2n){border-right:0}}
+@media(max-width:560px){.bilah{grid-template-columns:1fr;gap:20px}
+  .bilah-item{border-right:0}}
+
+/* ================= CARA KERJA ================= */
+.bagian{padding:58px 0}
+.judul-tengah{text-align:center;max-width:38rem;margin:0 auto 34px}
+.judul-tengah h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
+.judul-tengah p{color:var(--redup);margin-top:12px}
+.eyebrow{display:inline-block;background:#FFF4D9;color:#8A6100;font-weight:700;font-size:.78rem;
+  padding:6px 13px;border-radius:99px;margin-bottom:14px;letter-spacing:.02em}
+
+.kisi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.kisi-3{grid-template-columns:1fr}}
+.langkah{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:26px;position:relative}
+.langkah-no{width:46px;height:46px;border-radius:13px;background:var(--navy);color:var(--kuning);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;margin-bottom:16px}
+.langkah h3{font-size:1.14rem;font-weight:800;margin-bottom:8px}
+.langkah p{color:var(--redup);font-size:.95rem}
+
+/* ================= UNTUK PENJUAL ================= */
+.penjual{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(28px,4vw,48px);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:940px){.penjual{grid-template-columns:1fr;gap:28px}}
+.penjual h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800}
+.penjual h2 i{font-style:normal;color:var(--kuning)}
+.penjual>div>p{color:rgba(255,255,255,.75);margin-top:14px;max-width:32rem}
+.penjual-tbl{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.tbl-putih{background:#fff;color:var(--navy);border:0;border-radius:12px;padding:14px 22px;font-weight:800}
+.tbl-kosong{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;padding:14px 22px;font-weight:700}
+.tbl-kosong:hover{background:rgba(255,255,255,.09)}
+
+.paket-kisi{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.paket-kisi{grid-template-columns:1fr}}
+.paket{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px}
+.paket.pro{background:var(--kuning);color:#1a1405;border-color:var(--kuning)}
+.paket-nama{font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.paket-nama em{font-style:normal;font-size:.62rem;background:var(--navy);color:var(--kuning);padding:3px 8px;border-radius:99px;letter-spacing:.06em}
+.paket-harga{font-size:1.85rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+.paket-harga small{font-size:.8rem;font-weight:600;opacity:.7}
+.paket ul{list-style:none;margin:14px 0 0;padding:0;font-size:.88rem;display:grid;gap:8px}
+.paket li{display:flex;gap:8px}
+.paket.gelap li{color:rgba(255,255,255,.8)}
+.catatan-kecil{font-size:.82rem;color:rgba(255,255,255,.6);margin-top:14px}
+
+/* ================= FOOTER ================= */
+footer{background:var(--navy-2);color:rgba(255,255,255,.72);margin-top:58px;padding:52px 0 26px;font-size:.9rem}
+.kaki-kisi{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
+@media(max-width:860px){.kaki-kisi{grid-template-columns:1fr 1fr;gap:28px}}
+@media(max-width:520px){.kaki-kisi{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:.95rem;font-weight:800;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a:hover{color:var(--kuning)}
+.kaki-logo{font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:-.03em}
+.kaki-logo i{font-style:normal;color:var(--kuning)}
+.sangkalan{margin-top:20px;font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.65;max-width:62rem}
+.kaki-bawah{padding-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="kepala">
+  <div class="wadah kepala-isi">
+    <a class="logo" href="#">
+      <svg class="logo-tanda" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 2 44 12v24L24 46 4 36V12L24 2Z" fill="#0C2447"/>
+        <path d="M24 2 44 12l-20 10L4 12 24 2Z" fill="#F7B928"/>
+        <path d="M24 13c-4.4 0-8 3.5-8 7.9 0 5.9 8 13.1 8 13.1s8-7.2 8-13.1c0-4.4-3.6-7.9-8-7.9Z" fill="#fff"/>
+        <circle cx="24" cy="20.6" r="3.2" fill="#0C2447"/>
+      </svg>
+      <span>
+        <span class="logo-teks">SEMAR<i>NIAGA</i></span>
+        <small>Cari • Temukan • Hubungi</small>
+      </span>
+    </a>
+
+    <nav class="menu">
+      <a href="#" class="aktif">Beranda</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#usaha">Usaha</a>
+      <a href="#usaha">Properti</a>
+      <a href="#usaha">Kendaraan</a>
+      <a href="#">Blog</a>
+      <a href="#bantuan">Bantuan</a>
+    </nav>
+
+    <div class="kepala-kanan">
+      <div class="pilih-lokasi">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="#0C2447" stroke-width="2"/><circle cx="12" cy="10" r="2.6" stroke="#0C2447" stroke-width="2"/></svg>
+        <label for="lokasi-atas" class="sr" style="position:absolute;left:-9999px">Pilih wilayah</label>
+        <select id="lokasi-atas">
+          <option>Banyumanik, Semarang</option>
+          <option>Tembalang, Semarang</option>
+          <option>Candisari, Semarang</option>
+          <option>Gajahmungkur, Semarang</option>
+          <option>Semua wilayah Semarang</option>
+        </select>
+      </div>
+      <button class="tbl tbl-garis">Masuk</button>
+      <a class="tbl tbl-kuning" href="#penjual">Daftar Usaha</a>
+      <button class="burger" aria-label="Buka menu">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none"><path d="M0 1h20M0 7h20M0 13h20" stroke="#0C2447" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO + SIDEBAR ===================== -->
+<div class="panggung">
+  <!-- Latar kota. Ganti blok ini dengan <img> foto Semarang bila sudah tersedia. -->
+  <div class="langit" aria-hidden="true">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYEnd slice">
+      <g fill="#B9CFE4">
+        <rect x="60" y="170" width="70" height="130"/><rect x="150" y="205" width="52" height="95"/>
+        <rect x="1180" y="150" width="82" height="150"/><rect x="1290" y="196" width="60" height="104"/>
+      </g>
+      <g fill="#A6C2DC">
+        <rect x="230" y="215" width="90" height="85"/><rect x="345" y="185" width="64" height="115"/>
+        <rect x="1020" y="200" width="76" height="100"/><rect x="1112" y="228" width="50" height="72"/>
+      </g>
+      <!-- monumen -->
+      <g fill="#EDE4D3">
+        <rect x="700" y="96" width="30" height="160"/>
+        <path d="M715 52l17 46h-34l17-46Z"/>
+        <rect x="688" y="248" width="54" height="18"/><rect x="676" y="264" width="78" height="16"/>
+        <rect x="662" y="278" width="106" height="22"/>
+      </g>
+      <g fill="#93B4D2">
+        <rect x="430" y="230" width="120" height="70"/><rect x="570" y="248" width="96" height="52"/>
+        <rect x="790" y="238" width="112" height="62"/><rect x="920" y="255" width="84" height="45"/>
+        <rect x="0" y="245" width="60" height="55"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wadah kisi-utama">
+    <!-- ---------- KOLOM KIRI ---------- -->
+    <div>
+      <h1 class="judul-hero">Cari Apa?<br>Temukan di <i>Sekitarmu.</i></h1>
+      <p class="sub-hero">Temukan berbagai usaha lokal, jasa, properti, hingga kendaraan di seluruh <b>Semarang</b> dengan mudah.</p>
+
+      <div class="cari">
+        <div class="cari-kotak">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#94A3B8" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="kata-kunci" type="search" placeholder="Cari usaha, jasa, produk, dll..." aria-label="Kata kunci pencarian">
+        </div>
+        <div class="cari-kotak cari-lokasi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="#0C2447" stroke-width="2"/><circle cx="12" cy="10" r="2.6" stroke="#0C2447" stroke-width="2"/></svg>
+          <select id="lokasi-cari" aria-label="Pilih wilayah">
+            <option>Banyumanik, Semarang</option>
+            <option>Tembalang, Semarang</option>
+            <option>Candisari, Semarang</option>
+            <option>Gajahmungkur, Semarang</option>
+            <option>Gunungpati, Semarang</option>
+            <option>Semua wilayah Semarang</option>
+          </select>
+        </div>
+        <button class="tbl tbl-navy tbl-cari" id="tbl-cari">Cari Sekarang</button>
+      </div>
+
+      <div class="populer">
+        <span class="label">🔥 Populer:</span>
+        <a href="#usaha">Catering</a><a href="#usaha">Bengkel</a><a href="#usaha">Laundry</a>
+        <a href="#usaha">Kos</a><a href="#usaha">AC</a><a href="#usaha">Resto</a><a href="#usaha">Rumah Dijual</a>
+      </div>
+
+      <!-- kategori -->
+      <div class="kategori" id="kategori">
+        <a class="kat" href="#usaha"><span class="kat-ikon">🍜</span><span>Kuliner</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">🛠️</span><span>Jasa</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">🏠</span><span>Properti</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">🚗</span><span>Kendaraan</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">👕</span><span>Fashion</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">🖥️</span><span>Elektronik</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">💙</span><span>Kesehatan</span></a>
+        <a class="kat" href="#usaha"><span class="kat-ikon">⚏</span><span>Lainnya</span></a>
+      </div>
+
+      <!-- usaha terdekat -->
+      <div class="kepala-bagian" id="usaha">
+        <h2>Usaha Terdekat di <i>Banyumanik</i></h2>
+        <a class="lihat-semua" href="#">Lihat Semua
+          <svg width="16" height="14" viewBox="0 0 16 14" fill="none"><path d="M1 7h13M9 2l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="jalur">
+        <div class="deret" id="deret">
+          <a class="usaha" href="#">
+            <div class="usaha-foto" style="background:linear-gradient(140deg,#FDE8C8,#F0B45A)">
+              <span class="lencana">✓ Terverifikasi</span><span class="suka">♡</span>🍱
+            </div>
+            <div class="usaha-isi">
+              <h3>Dapur Mbak Sari</h3>
+              <div class="usaha-kat">Catering</div>
+              <div class="usaha-lok">📍 Srondol Wetan</div>
+              <div class="nilai">⭐ 4.8 <span>(128)</span></div>
+            </div>
+            <div class="usaha-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.6-.1 1Z"/></svg>
+              Chat WhatsApp
+            </div>
+          </a>
+
+          <a class="usaha" href="#">
+            <div class="usaha-foto" style="background:linear-gradient(140deg,#D6E4F5,#8CA9C7)">
+              <span class="suka">♡</span>🔧
+            </div>
+            <div class="usaha-isi">
+              <h3>Bengkel Andalan</h3>
+              <div class="usaha-kat">Bengkel Mobil</div>
+              <div class="usaha-lok">📍 Banyumanik</div>
+              <div class="nilai">⭐ 4.7 <span>(96)</span></div>
+            </div>
+            <div class="usaha-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.6-.1 1Z"/></svg>
+              Chat WhatsApp
+            </div>
+          </a>
+
+          <a class="usaha" href="#">
+            <div class="usaha-foto" style="background:linear-gradient(140deg,#E2E8F0,#9AA7B8)">
+              <span class="suka">♡</span>🧺
+            </div>
+            <div class="usaha-isi">
+              <h3>Laundry Bersih</h3>
+              <div class="usaha-kat">Laundry</div>
+              <div class="usaha-lok">📍 Pedalangan</div>
+              <div class="nilai">⭐ 4.9 <span>(203)</span></div>
+            </div>
+            <div class="usaha-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.6-.1 1Z"/></svg>
+              Chat WhatsApp
+            </div>
+          </a>
+
+          <a class="usaha" href="#">
+            <div class="usaha-foto" style="background:linear-gradient(140deg,#DDEBD8,#8FAE86)">
+              <span class="suka">♡</span>🏡
+            </div>
+            <div class="usaha-isi">
+              <h3>Rumah Minimalis</h3>
+              <div class="usaha-kat">Properti</div>
+              <div class="usaha-lok">📍 Tembalang</div>
+              <div class="harga">Rp650 Juta</div>
+            </div>
+            <div class="usaha-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.6-.1 1Z"/></svg>
+              Chat WhatsApp
+            </div>
+          </a>
+
+          <a class="usaha" href="#">
+            <div class="usaha-foto" style="background:linear-gradient(140deg,#E8EDF3,#A9B6C6)">
+              <span class="suka">♡</span>🛵
+            </div>
+            <div class="usaha-isi">
+              <h3>Honda Vario 2022</h3>
+              <div class="usaha-kat">Motor Bekas</div>
+              <div class="usaha-lok">📍 Banyumanik</div>
+              <div class="harga">Rp16.500.000</div>
+            </div>
+            <div class="usaha-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.6-.1 1Z"/></svg>
+              Chat WhatsApp
+            </div>
+          </a>
+
+          <a class="usaha" href="#">
+            <div class="usaha-foto" style="background:linear-gradient(140deg,#F3E2F0,#B487AE)">
+              <span class="lencana">✓ Terverifikasi</span><span class="suka">♡</span>📱
+            </div>
+            <div class="usaha-isi">
+              <h3>Konter Magic</h3>
+              <div class="usaha-kat">Servis Handphone</div>
+              <div class="usaha-lok">📍 Srondol Kulon</div>
+              <div class="nilai">⭐ 4.8 <span>(174)</span></div>
+            </div>
+            <div class="usaha-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.6-.1 1Z"/></svg>
+              Chat WhatsApp
+            </div>
+          </a>
+        </div>
+        <button class="panah" id="panah" aria-label="Geser ke usaha berikutnya">
+          <svg width="17" height="15" viewBox="0 0 16 14" fill="none"><path d="M1 7h13M9 2l5 5-5 5" stroke="#0C2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- bilah nilai -->
+      <div class="bilah">
+        <div class="bilah-item">
+          <svg class="bilah-ikon" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+          <div><b>Usaha di Sekitarmu</b><p>Temukan usaha terdekat berdasarkan lokasi Anda.</p></div>
+        </div>
+        <div class="bilah-item">
+          <svg class="bilah-ikon" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="12.5" cy="10.5" r="1" fill="currentColor"/><circle cx="16" cy="10.5" r="1" fill="currentColor"/></svg>
+          <div><b>Hubungi Langsung</b><p>Chat langsung dengan pemilik usaha via WhatsApp.</p></div>
+        </div>
+        <div class="bilah-item">
+          <svg class="bilah-ikon" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Aman &amp; Terpercaya</b><p>Usaha terverifikasi untuk kenyamanan Anda.</p></div>
+        </div>
+        <div class="bilah-item">
+          <svg class="bilah-ikon" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5" y="12" width="3.4" height="6" stroke="currentColor" stroke-width="1.8"/><rect x="10.3" y="8" width="3.4" height="10" stroke="currentColor" stroke-width="1.8"/><rect x="15.6" y="4.5" width="3.4" height="13.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          <div><b>Dukung Lokal</b><p>Belanja lokal, dukung UMKM untuk Semarang maju.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- KOLOM KANAN ---------- -->
+    <aside>
+      <div class="promo">
+        <div class="promo-isi">
+          <h2>Miliki Etalase Usaha<br>di <i>SEMARNIAGA</i></h2>
+          <ul>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#F7B928"/><path d="m7 12.4 3.2 3.2L17 9" stroke="#0C2447" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Profil Usaha Sendiri</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#F7B928"/><path d="m7 12.4 3.2 3.2L17 9" stroke="#0C2447" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Ditemukan Pelanggan Sekitarmu</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#F7B928"/><path d="m7 12.4 3.2 3.2L17 9" stroke="#0C2447" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Hubungi Langsung via WhatsApp</li>
+          </ul>
+          <a class="tbl-promo" href="#penjual">Daftarkan Usaha Anda
+            <svg width="17" height="14" viewBox="0 0 16 14" fill="none"><path d="M1 7h13M9 2l5 5-5 5" stroke="#1a1405" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <!-- Ganti dengan foto pemilik usaha bila sudah ada -->
+        <div class="promo-foto" aria-hidden="true">👩‍🍳👨‍🍳</div>
+      </div>
+
+      <div class="statistik">
+        <h3><b>SEMARNIAGA</b> <span>dalam Angka</span></h3>
+        <div class="kisi-stat">
+          <div class="stat">
+            <div class="stat-ikon" style="background:#E3EEFC">🏪</div>
+            <div><b data-angka="1250">0</b><span>Usaha Terdaftar</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-ikon" style="background:#E2F5EA">👤</div>
+            <div><b data-angka="8500">0</b><span>Pengguna Aktif</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-ikon" style="background:#FDEEDC">👁️</div>
+            <div><b data-angka="35000">0</b><span>Kunjungan / Bulan</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-ikon" style="background:#EDE8FC">💬</div>
+            <div><b data-angka="12000">0</b><span>Chat ke Penjual</span></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== CARA KERJA ===================== -->
+<section class="bagian">
+  <div class="wadah">
+    <div class="judul-tengah">
+      <span class="eyebrow">Cara Kerja</span>
+      <h2>Tiga langkah, sesuai namanya</h2>
+      <p>Alurnya sengaja dibuat pendek. Tidak ada perantara di tengah percakapan Anda dengan penjual.</p>
+    </div>
+    <div class="kisi-3">
+      <div class="langkah">
+        <div class="langkah-no">1</div>
+        <h3>Cari</h3>
+        <p>Pilih kebutuhan dan wilayah Anda: catering di Banyumanik, bengkel yang buka hari ini, atau jasa AC terdekat.</p>
+      </div>
+      <div class="langkah">
+        <div class="langkah-no">2</div>
+        <h3>Temukan</h3>
+        <p>Lihat halaman usaha lengkap: foto, katalog, harga, jam buka, lokasi, status verifikasi, dan ulasan pembeli.</p>
+      </div>
+      <div class="langkah">
+        <div class="langkah-no">3</div>
+        <h3>Hubungi</h3>
+        <p>Tekan “Chat WhatsApp” dan Anda langsung terhubung ke nomor pemilik usaha, bukan ke nomor pengelola platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UNTUK PENJUAL ===================== -->
+<section class="bagian" id="penjual" style="padding-top:0">
+  <div class="wadah">
+    <div class="penjual">
+      <div>
+        <span class="eyebrow" style="background:rgba(247,185,40,.16);color:var(--kuning)">Program Founding 250</span>
+        <h2>Buka etalase usaha Anda. <i>Gratis 30 hari pertama.</i></h2>
+        <p>250 UMKM pertama mendapat masa coba 30 hari untuk membuktikan manfaatnya. Tim kami membantu menyiapkan halaman usaha Anda sampai jadi — Anda cukup mengirim foto, daftar produk, jam buka, dan nomor WhatsApp.</p>
+        <div class="penjual-tbl">
+          <a class="tbl-putih" href="#">Daftarkan Usaha Anda</a>
+          <a class="tbl-kosong" href="#bantuan">Tanya dulu ke tim</a>
+        </div>
+        <p class="catatan-kecil">Tanpa komisi penjualan. Tanpa kartu kredit. Bisa berhenti kapan saja.</p>
+      </div>
+
+      <div class="paket-kisi">
+        <div class="paket gelap">
+          <div class="paket-nama">Basic</div>
+          <div class="paket-harga">Rp35.000 <small>/bulan</small></div>
+          <ul>
+            <li>✓ Profil usaha</li>
+            <li>✓ Katalog sampai 10 produk</li>
+            <li>✓ Tombol WhatsApp langsung</li>
+            <li>✓ Lokasi &amp; peta</li>
+            <li>✓ Statistik dasar</li>
+          </ul>
+        </div>
+        <div class="paket pro">
+          <div class="paket-nama">Pro <em>Populer</em></div>
+          <div class="paket-harga">Rp50.000 <small>/bulan</small></div>
+          <ul>
+            <li>✓ Semua isi Basic</li>
+            <li>✓ Katalog sampai 30 produk</li>
+            <li>✓ Prioritas tampil</li>
+            <li>✓ Featured listing</li>
+            <li>✓ Konten promosi berkala</li>
+            <li>✓ Badge Pro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BANTUAN ===================== -->
+<section class="bagian" id="bantuan" style="padding-top:0">
+  <div class="wadah">
+    <div class="judul-tengah">
+      <span class="eyebrow">Bantuan</span>
+      <h2>Pertanyaan yang sering masuk</h2>
+    </div>
+    <div class="kisi-3">
+      <div class="langkah">
+        <h3>Apakah ada potongan penjualan?</h3>
+        <p>Tidak ada. Model kami langganan bulanan. Pembeli menghubungi Anda langsung dan pembayaran diatur antara Anda dan pembeli.</p>
+      </div>
+      <div class="langkah">
+        <h3>Dijamin dapat pelanggan?</h3>
+        <p>Tidak ada jaminan jumlah pelanggan atau transaksi. Yang kami sediakan adalah halaman usaha, jalur pencarian lokal, dan angka yang bisa Anda lihat sendiri.</p>
+      </div>
+      <div class="langkah">
+        <h3>Saya belum bisa mengatur sendiri</h3>
+        <p>Tim kami menyiapkan halaman usaha Anda pada masa pendampingan. Kirim saja foto, daftar produk, harga, dan jam buka lewat WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wadah">
+    <div class="kaki-kisi">
+      <div>
+        <div class="kaki-logo">SEMAR<i>NIAGA</i></div>
+        <p style="margin-top:8px">Cari • Temukan • Hubungi</p>
+        <p style="margin-top:14px;max-width:22rem">Platform usaha lokal Semarang yang membantu pelanggan menemukan, mengenal, dan menghubungi bisnis di sekitar mereka.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#kategori">Kategori</a></li>
+          <li><a href="#usaha">Usaha</a></li>
+          <li><a href="#usaha">Properti</a></li>
+          <li><a href="#usaha">Kendaraan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Untuk Penjual</h4>
+        <ul>
+          <li><a href="#penjual">Daftar Usaha</a></li>
+          <li><a href="#penjual">Paket &amp; Harga</a></li>
+          <li><a href="#penjual">Program Founding 250</a></li>
+          <li><a href="#bantuan">Panduan Seller</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#bantuan">Pusat Bantuan</a></li>
+          <li><a href="#">Syarat Layanan</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Lapor Penyalahgunaan</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sangkalan">SEMARNIAGA adalah platform penghubung antara pembeli dan penjual usaha lokal. Untuk kategori yang tidak menggunakan checkout, transaksi, pengiriman, dan kesepakatan harga sepenuhnya berlangsung antara pembeli dan penjual. Status terverifikasi menunjukkan data usaha telah dicek sesuai prosedur kami dan bukan jaminan atas mutu produk maupun hasil transaksi.</p>
+    <div class="kaki-bawah">
+      <span>© 2026 SEMARNIAGA · Kota Semarang</span>
+      <span>Pilot wilayah Banyumanik</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- geser deret usaha ---- */
+(function(){
+  const deret = document.getElementById('deret');
+  document.getElementById('panah').addEventListener('click', function(){
+    const kartu = deret.querySelector('.usaha');
+    const langkah = kartu ? kartu.offsetWidth + 14 : 260;
+    const habis = deret.scrollLeft + deret.clientWidth >= deret.scrollWidth - 8;
+    deret.scrollBy({left: habis ? -deret.scrollLeft : langkah * 2, behavior:'smooth'});
+  });
+})();
+
+/* ---- angka statistik menghitung naik ---- */
+(function(){
+  const angka = document.querySelectorAll('[data-angka]');
+  const format = n => n.toLocaleString('id-ID') + '+';
+  const jalan = el => {
+    const tuju = +el.dataset.angka, mulai = performance.now(), lama = 1100;
+    const langkah = t => {
+      const p = Math.min((t - mulai)/lama, 1);
+      el.textContent = format(Math.floor(tuju * (1 - Math.pow(1-p,3))));
+      if(p < 1) requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+  };
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    angka.forEach(el => el.textContent = format(+el.dataset.angka));
+  } else {
+    const mata = new IntersectionObserver(masuk => {
+      masuk.forEach(m => { if(m.isIntersecting){ jalan(m.target); mata.unobserve(m.target); } });
+    }, {threshold:.5});
+    angka.forEach(el => mata.observe(el));
+  }
+})();
+
+/* ---- tombol cari ---- */
+(function(){
+  document.getElementById('tbl-cari').addEventListener('click', function(){
+    const kata = document.getElementById('kata-kunci').value.trim();
+    const lokasi = document.getElementById('lokasi-cari').value;
+    /* Sambungkan ke halaman hasil pencarian bila backend sudah siap:
+       location.href = '/cari?q=' + encodeURIComponent(kata) + '&lokasi=' + encodeURIComponent(lokasi); */
+    document.getElementById('usaha').scrollIntoView({behavior:'smooth'});
+    console.log('Pencarian:', kata || '(kosong)', '—', lokasi);
+  });
+})();
+</script>
+</body>
+</html>
